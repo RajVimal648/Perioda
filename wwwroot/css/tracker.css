@@ -1,0 +1,282 @@
+/* ============================================
+   TRACKER PAGE STYLES
+   ============================================ */
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.page-title {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-black);
+    display: flex;
+    align-items: center;
+}
+
+.page-title i {
+    color: var(--color-primary);
+}
+
+.page-subtitle {
+    color: var(--color-dark-gray);
+    font-size: 1rem;
+}
+
+/* ============================================
+   TRACKER STAT CARDS
+   ============================================ */
+.tracker-stat-card {
+    background: var(--color-white);
+    padding: 1.5rem;
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    transition: all var(--transition-base);
+    border: 1px solid var(--color-light-gray);
+    height: 100%;
+}
+
+.tracker-stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md);
+    border-color: var(--color-primary);
+}
+
+.stat-icon-wrapper {
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, rgba(232, 93, 154, 0.15) 0%, rgba(232, 93, 154, 0.05) 100%);
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    color: var(--color-primary);
+    flex-shrink: 0;
+}
+
+/* ============================================
+   CYCLE HISTORY TABLE
+   ============================================ */
+.cycle-history-table {
+    margin: 0;
+}
+
+.cycle-history-table thead {
+    background: var(--color-light);
+}
+
+.cycle-history-table th {
+    font-weight: 600;
+    color: var(--color-dark);
+    font-size: 0.875rem;
+    padding: 1rem;
+    border: none;
+}
+
+.cycle-history-table td {
+    padding: 1rem;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--color-light-gray);
+}
+
+.cycle-history-table tbody tr:hover {
+    background: var(--color-light);
+}
+
+.cycle-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    background: var(--color-primary-gradient);
+    color: var(--color-white);
+    border-radius: var(--radius-full);
+    font-size: 0.8125rem;
+    font-weight: 600;
+}
+
+/* ============================================
+   QUICK LOG BUTTONS
+   ============================================ */
+.quick-log-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1rem;
+}
+
+.quick-log-btn {
+    background: var(--color-white);
+    border: 2px solid var(--color-light-gray);
+    border-radius: var(--radius-md);
+    padding: 1.25rem 1rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    transition: all var(--transition-base);
+    font-weight: 500;
+}
+
+.quick-log-btn:hover {
+    border-color: var(--color-primary);
+    background: linear-gradient(135deg, rgba(232, 93, 154, 0.05) 0%, rgba(232, 93, 154, 0.02) 100%);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-sm);
+}
+
+.quick-log-btn i {
+    font-size: 2rem;
+    color: var(--color-primary);
+}
+
+.quick-log-btn span {
+    font-size: 0.875rem;
+    color: var(--color-dark);
+}
+
+/* ============================================
+   TIPS LIST
+   ============================================ */
+.tips-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.tips-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--color-light-gray);
+}
+
+.tips-list li:last-child {
+    border-bottom: none;
+}
+
+.tips-list i {
+    font-size: 1.125rem;
+    margin-top: 0.125rem;
+    flex-shrink: 0;
+}
+
+.tips-list span {
+    font-size: 0.9375rem;
+    color: var(--color-dark-gray);
+    line-height: 1.6;
+}
+
+/* ============================================
+   FLOW SELECTOR
+   ============================================ */
+.flow-selector {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+}
+
+.flow-selector label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 0.5rem;
+    cursor: pointer;
+    transition: all var(--transition-base);
+}
+
+.flow-selector label i {
+    font-size: 1.5rem;
+}
+
+.flow-selector label span {
+    font-size: 0.875rem;
+}
+
+.flow-selector .btn-check:checked+label {
+    background: linear-gradient(135deg, rgba(232, 93, 154, 0.1) 0%, rgba(232, 93, 154, 0.05) 100%);
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+/* ============================================
+   CALENDAR ENHANCEMENTS FOR TRACKER
+   ============================================ */
+.ovulation-day {
+    background: linear-gradient(135deg, #A29BFE 0%, #6C5CE7 100%);
+    color: var(--color-white);
+    position: relative;
+}
+
+.ovulation-day::after {
+    content: '⭐';
+    position: absolute;
+    top: 2px;
+    right: 2px;
+    font-size: 0.625rem;
+}
+
+.legend-dot.ovulation-day {
+    background: linear-gradient(135deg, #A29BFE 0%, #6C5CE7 100%);
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+@media (max-width: 991px) {
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .page-title {
+        font-size: 1.75rem;
+    }
+}
+
+@media (max-width: 767px) {
+    .page-title {
+        font-size: 1.5rem;
+    }
+
+    .tracker-stat-card {
+        padding: 1.25rem;
+    }
+
+    .stat-icon-wrapper {
+        width: 40px;
+        height: 40px;
+        font-size: 1.25rem;
+    }
+
+    .quick-log-buttons {
+        grid-template-columns: 1fr;
+    }
+
+    .flow-selector {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .cycle-history-table {
+        font-size: 0.875rem;
+    }
+
+    .cycle-history-table th,
+    .cycle-history-table td {
+        padding: 0.75rem 0.5rem;
+    }
+}
+
+@media (max-width: 575px) {
+    .flow-selector {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,205 @@
+/* ============================================
+   INSIGHTS PAGE STYLES
+   ============================================ */
+
+/* ============================================
+   ALERT CARDS
+   ============================================ */
+.alert-card {
+    display: flex;
+    gap: 1rem;
+    padding: 1.5rem;
+    border-radius: var(--radius-lg);
+    border-left: 4px solid;
+}
+
+.alert-card.alert-success {
+    background: linear-gradient(135deg, rgba(0, 184, 169, 0.1) 0%, rgba(0, 184, 169, 0.05) 100%);
+    border-color: var(--color-teal);
+}
+
+.alert-card.alert-info {
+    background: linear-gradient(135deg, rgba(108, 92, 231, 0.1) 0%, rgba(108, 92, 231, 0.05) 100%);
+    border-color: var(--color-secondary);
+}
+
+.alert-card.alert-warning {
+    background: linear-gradient(135deg, rgba(255, 107, 157, 0.1) 0%, rgba(255, 107, 157, 0.05) 100%);
+    border-color: var(--color-coral);
+}
+
+.alert-icon {
+    font-size: 2rem;
+    flex-shrink: 0;
+}
+
+.alert-card.alert-success .alert-icon {
+    color: var(--color-teal);
+}
+
+.alert-card.alert-info .alert-icon {
+    color: var(--color-secondary);
+}
+
+.alert-card.alert-warning .alert-icon {
+    color: var(--color-coral);
+}
+
+.alert-title {
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--color-dark);
+    margin-bottom: 0.5rem;
+}
+
+.alert-text {
+    font-size: 0.9375rem;
+    color: var(--color-dark-gray);
+    line-height: 1.6;
+}
+
+/* ============================================
+   VERTICAL STATS
+   ============================================ */
+.stat-item-vertical {
+    padding: 1.5rem;
+    text-align: center;
+    border-bottom: 1px solid var(--color-light-gray);
+}
+
+.stat-item-vertical:last-child {
+    border-bottom: none;
+}
+
+.stat-icon-small {
+    width: 48px;
+    height: 48px;
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    margin: 0 auto 1rem;
+}
+
+.stat-icon-small.bg-pink {
+    background: linear-gradient(135deg, rgba(232, 93, 154, 0.15) 0%, rgba(232, 93, 154, 0.05) 100%);
+    color: var(--color-primary);
+}
+
+.stat-icon-small.bg-purple {
+    background: linear-gradient(135deg, rgba(108, 92, 231, 0.15) 0%, rgba(108, 92, 231, 0.05) 100%);
+    color: var(--color-secondary);
+}
+
+.stat-icon-small.bg-teal {
+    background: linear-gradient(135deg, rgba(0, 184, 169, 0.15) 0%, rgba(0, 184, 169, 0.05) 100%);
+    color: var(--color-teal);
+}
+
+.stat-label-small {
+    font-size: 0.875rem;
+    color: var(--color-dark-gray);
+    margin-bottom: 0.5rem;
+}
+
+.stat-value-small {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-dark);
+}
+
+/* ============================================
+   REPORT SECTION
+   ============================================ */
+.report-section {
+    padding: 1rem 0;
+}
+
+.report-heading {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-dark);
+    margin-bottom: 1.5rem;
+}
+
+.report-stat {
+    text-align: center;
+    padding: 1.5rem;
+    background: var(--color-light);
+    border-radius: var(--radius-md);
+}
+
+.report-stat-label {
+    font-size: 0.875rem;
+    color: var(--color-dark-gray);
+    margin-bottom: 0.5rem;
+}
+
+.report-stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+.report-insights {
+    padding: 1.5rem;
+    background: var(--color-light);
+    border-radius: var(--radius-md);
+}
+
+.insights-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.insights-list li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--color-light-gray);
+}
+
+.insights-list li:last-child {
+    border-bottom: none;
+}
+
+.insights-list i {
+    font-size: 1.125rem;
+    margin-top: 0.125rem;
+    flex-shrink: 0;
+}
+
+.insights-list span {
+    font-size: 0.9375rem;
+    color: var(--color-dark-gray);
+    line-height: 1.6;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+@media (max-width: 767px) {
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .page-header .btn-group {
+        width: 100%;
+    }
+
+    .page-header .btn-group label {
+        flex: 1;
+    }
+
+    .alert-card {
+        flex-direction: column;
+    }
+
+    .report-stat-value {
+        font-size: 1.5rem;
+    }
+}

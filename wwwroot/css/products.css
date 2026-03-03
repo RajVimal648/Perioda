@@ -1,0 +1,22 @@
+/* Products Styles */
+.product-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-md) !important;
+}
+
+.nav-pills .nav-link {
+    color: var(--color-dark-gray);
+    background-color: white;
+    border: 1px solid #eee;
+    margin: 0 5px;
+}
+
+.nav-pills .nav-link.active {
+    background-color: var(--color-primary);
+    color: white;
+    border-color: var(--color-primary);
+}

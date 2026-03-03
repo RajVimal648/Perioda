@@ -1,0 +1,155 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>@ViewBag.Title — Perioda Admin</title>
+    <meta name="description" content="@ViewBag.Description">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/admin/css/style.css">
+</head>
+
+<body>
+
+    <aside class="sidebar" id="sidebar">
+
+        <a href="~/admin-login" class="sidebar-brand">
+            <div class="sidebar-brand-icon">
+                <i class="bi bi-flower1"></i>
+            </div>
+            <span class="sidebar-brand-text">Perioda</span>
+        </a>
+
+        <nav class="sidebar-nav">
+
+            <div class="nav-section-label">Main</div>
+
+            <a href="~/admin/dashboard" class="nav-item @(ViewBag.ActivePage == "Dashboard" ? "active" : "")" data-tooltip="Dashboard">
+                <i class="bi bi-grid-1x2-fill"></i>
+                <span>Dashboard</span>
+            </a>
+
+            <a href="~/admin/users" class="nav-item @(ViewBag.ActivePage == "Users" ? "active" : "")" data-tooltip="Users">
+                <i class="bi bi-people-fill"></i>
+                <span>Users</span>
+                <span class="nav-badge">1.2k</span>
+            </a>
+
+            <a href="~/admin/analytics" class="nav-item @(ViewBag.ActivePage == "Analytics" ? "active" : "")" data-tooltip="Analytics">
+                <i class="bi bi-bar-chart-fill"></i>
+                <span>Analytics</span>
+            </a>
+
+            <a href="~/admin/reports" class="nav-item @(ViewBag.ActivePage == "Reports" ? "active" : "")" data-tooltip="Reports">
+                <i class="bi bi-file-earmark-bar-graph-fill"></i>
+                <span>Reports</span>
+            </a>
+
+            <div class="nav-section-label">Content</div>
+
+            <a href="~/admin/articles" class="nav-item @(ViewBag.ActivePage == "Articles" ? "active" : "")" data-tooltip="Articles">
+                <i class="bi bi-journal-richtext"></i>
+                <span>Articles</span>
+            </a>
+
+            <a href="~/admin/community" class="nav-item @(ViewBag.ActivePage == "Community" ? "active" : "")" data-tooltip="Community">
+                <i class="bi bi-chat-dots-fill"></i>
+                <span>Community Posts</span>
+                <span class="nav-badge">5</span>
+            </a>
+
+            <a href="~/admin/notifications" class="nav-item @(ViewBag.ActivePage == "Notifications" ? "active" : "")" data-tooltip="Notifications">
+                <i class="bi bi-bell-fill"></i>
+                <span>Notifications</span>
+            </a>
+
+            <div class="nav-section-label">System</div>
+
+            <a href="~/admin/subscriptions" class="nav-item @(ViewBag.ActivePage == "Subscriptions" ? "active" : "")" data-tooltip="Subscriptions">
+                <i class="bi bi-credit-card-fill"></i>
+                <span>Subscriptions</span>
+            </a>
+
+            <a href="~/admin/settings" class="nav-item @(ViewBag.ActivePage == "Settings" ? "active" : "")" data-tooltip="Settings">
+                <i class="bi bi-gear-fill"></i>
+                <span>Settings</span>
+            </a>
+
+            <a href="~/admin/audit" class="nav-item @(ViewBag.ActivePage == "Audit" ? "active" : "")" data-tooltip="Audit Log">
+                <i class="bi bi-shield-check"></i>
+                <span>Audit Log</span>
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <a href="~/admin/profile" class="sidebar-user">
+                <div class="user-avatar">AD</div>
+                <div class="user-info">
+                    <div class="user-name">Admin</div>
+                    <div class="user-role">Super Admin</div>
+                </div>
+            </a>
+        </div>
+
+    </aside>
+
+    <div class="main-wrapper" id="mainWrapper">
+
+        <header class="topbar">
+            <button class="topbar-toggle" id="sidebarToggle" aria-label="Toggle sidebar">
+                <i class="bi bi-list"></i>
+            </button>
+
+            <div class="topbar-search">
+                <i class="bi bi-search"></i>
+                <input type="text" id="topbarSearch" placeholder="Search users, reports…">
+            </div>
+
+            <div class="topbar-right">
+
+                <a href="~/admin/notifications" class="topbar-icon-btn" aria-label="Notifications">
+                    <i class="bi bi-bell"></i>
+                    <span class="topbar-notif-dot"></span>
+                </a>
+
+                <a href="~/admin/messages" class="topbar-icon-btn" aria-label="Messages">
+                    <i class="bi bi-chat-dots"></i>
+                </a>
+
+                <a href="~/admin/settings" class="topbar-icon-btn" aria-label="Settings">
+                    <i class="bi bi-gear"></i>
+                </a>
+
+                <div class="topbar-divider"></div>
+
+                <div class="topbar-avatar" title="Admin Profile">AD</div>
+
+            </div>
+        </header>
+
+        <main class="page-content">
+            @RenderBody()
+        </main>
+
+    </div>
+    <script src="d:\perioda\perioda\wwwroot\lib\bootstrap\js\bootstrap.min.js"></script>
+    <script>
+        const sidebar = document.getElementById('sidebar');
+        const mainWrapper = document.getElementById('mainWrapper');
+        const sidebarToggle = document.getElementById('sidebarToggle');
+
+        sidebarToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('collapsed');
+            mainWrapper.classList.toggle('sidebar-collapsed');
+        });
+    </script>
+
+    @RenderSection("Scripts", required: false)
+
+</body>
+</html>

@@ -1,0 +1,397 @@
+﻿@{
+    ViewBag.Title = "Blog";
+}
+
+@section Styles {
+    <style>
+        .blog-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+            transition: all 0.3s ease;
+            border: 1px solid #f0f0f0;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+            .blog-card:hover {
+                transform: translateY(-8px);
+                box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+            }
+
+        .blog-image {
+            width: 100%;
+            height: 240px;
+            background: linear-gradient(135deg, #FFB6C1 0%, #E85D9A 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+            .blog-image::before {
+                content: '';
+                position: absolute;
+                top: -50%;
+                right: -50%;
+                width: 200px;
+                height: 200px;
+                background: rgba(255, 255, 255, 0.1);
+                border-radius: 50%;
+            }
+
+        .blog-content {
+            padding: 1.5rem;
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .blog-category {
+            display: inline-block;
+            padding: 0.375rem 0.875rem;
+            background: rgba(232, 93, 154, 0.1);
+            color: var(--color-primary);
+            border-radius: 50px;
+            font-size: 0.8125rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 1rem;
+        }
+
+        .blog-title {
+            font-size: 1.375rem;
+            font-weight: 700;
+            color: var(--color-black);
+            margin-bottom: 0.75rem;
+            line-height: 1.4;
+        }
+
+            .blog-title:hover {
+                color: var(--color-primary);
+            }
+
+        .blog-excerpt {
+            color: var(--color-dark-gray);
+            font-size: 0.9375rem;
+            line-height: 1.7;
+            margin-bottom: 1.25rem;
+            flex-grow: 1;
+        }
+
+        .blog-meta {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid #f0f0f0;
+            font-size: 0.875rem;
+            color: var(--color-dark-gray);
+        }
+
+            .blog-meta i {
+                color: var(--color-primary);
+                margin-right: 0.375rem;
+            }
+
+        .featured-post {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+            margin-bottom: 3rem;
+        }
+
+        .featured-image {
+            width: 100%;
+            height: 400px;
+            background: linear-gradient(135deg, #E85D9A 0%, #6C5CE7 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+            .featured-image::before {
+                content: '';
+                position: absolute;
+                top: -30%;
+                right: -20%;
+                width: 400px;
+                height: 400px;
+                background: rgba(255, 255, 255, 0.1);
+                border-radius: 50%;
+            }
+
+        .search-box {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+            .search-box input {
+                width: 100%;
+                padding: 1rem 1.5rem 1rem 3.5rem;
+                border: 2px solid #f0f0f0;
+                border-radius: 50px;
+                font-size: 1rem;
+                transition: all 0.3s ease;
+            }
+
+                .search-box input:focus {
+                    outline: none;
+                    border-color: var(--color-primary);
+                    box-shadow: 0 4px 12px rgba(232, 93, 154, 0.1);
+                }
+
+            .search-box i {
+                position: absolute;
+                left: 1.5rem;
+                top: 50%;
+                transform: translateY(-50%);
+                color: var(--color-gray);
+                font-size: 1.125rem;
+            }
+
+        .category-filter {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            margin-bottom: 2rem;
+        }
+
+        .category-btn {
+            padding: 0.625rem 1.5rem;
+            border: 2px solid #f0f0f0;
+            background: white;
+            border-radius: 50px;
+            font-weight: 500;
+            color: var(--color-dark-gray);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+            .category-btn:hover,
+            .category-btn.active {
+                background: var(--color-primary);
+                color: white;
+                border-color: var(--color-primary);
+            }
+    </style>
+}
+
+<!-- Hero Section -->
+<section class="hero-section">
+    <div class="container">
+        <div class="row align-items-center py-5">
+            <div class="col-lg-8 mx-auto text-center">
+                <span class="badge hero-badge mb-3">Perioda Blog</span>
+                <h1 class="hero-title mb-4">Wellness <span class="gradient-text">Insights & Stories</span></h1>
+                <p class="hero-subtitle mb-4">
+                    Expert advice, personal stories, and the latest research on menstrual
+                    health and women's wellness.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Blog Content -->
+<section class="py-5">
+    <div class="container">
+        <!-- Search & Filter -->
+        <div class="row mb-5">
+            <div class="col-lg-8 mx-auto">
+                <div class="search-box">
+                    <i class="bi bi-search"></i>
+                    <input type="text" placeholder="Search articles...">
+                </div>
+                <div class="category-filter justify-content-center">
+                    <button class="category-btn active">All</button>
+                    <button class="category-btn">Cycle Health</button>
+                    <button class="category-btn">Wellness Tips</button>
+                    <button class="category-btn">Nutrition</button>
+                    <button class="category-btn">Mental Health</button>
+                    <button class="category-btn">PCOS</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Featured Post -->
+        <div class="featured-post">
+            <div class="row g-0">
+                <div class="col-lg-6">
+                    <div class="featured-image">
+                        <i class="bi bi-stars"></i>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="p-5">
+                        <span class="blog-category">Featured</span>
+                        <h2 class="mb-3" style="font-size: 2rem; font-weight: 700;">
+                            Understanding Your Menstrual
+                            Cycle: A Complete Guide
+                        </h2>
+                        <p class="blog-excerpt" style="font-size: 1.125rem;">
+                            Learn about the four phases of your
+                            menstrual cycle, what's happening in your body, and how to track changes for better
+                            health insights.
+                        </p>
+                        <div class="blog-meta mb-4">
+                            <span><i class="bi bi-calendar3"></i>Jan 25, 2026</span>
+                            <span><i class="bi bi-clock"></i>8 min read</span>
+                        </div>
+                        <a href="#" class="btn btn-primary rounded-pill px-4">
+                            Read Article <i class="bi bi-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Blog Grid -->
+        <div class="row g-4">
+            <!-- Blog Post 1 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="blog-card">
+                    <div class="blog-image" style="background: linear-gradient(135deg, #FF9A9E 0%, #FECFEF 100%);">
+                        <i class="bi bi-heart-pulse"></i>
+                    </div>
+                    <div class="blog-content">
+                        <span class="blog-category">Wellness Tips</span>
+                        <h3 class="blog-title">5 Natural Ways to Ease Period Cramps</h3>
+                        <p class="blog-excerpt">
+                            Discover evidence-based natural remedies that can help reduce
+                            menstrual pain and discomfort without medication.
+                        </p>
+                        <div class="blog-meta">
+                            <span><i class="bi bi-calendar3"></i>Jan 22, 2026</span>
+                            <span><i class="bi bi-clock"></i>5 min</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Blog Post 2 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="blog-card">
+                    <div class="blog-image" style="background: linear-gradient(135deg, #A29BFE 0%, #6C5CE7 100%);">
+                        <i class="bi bi-egg"></i>
+                    </div>
+                    <div class="blog-content">
+                        <span class="blog-category">Cycle Health</span>
+                        <h3 class="blog-title">Fertility Awareness: Know Your Fertile Window</h3>
+                        <p class="blog-excerpt">
+                            Understanding when you're most fertile can help with family planning
+                            or simply knowing your body better.
+                        </p>
+                        <div class="blog-meta">
+                            <span><i class="bi bi-calendar3"></i>Jan 20, 2026</span>
+                            <span><i class="bi bi-clock"></i>7 min</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Blog Post 3 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="blog-card">
+                    <div class="blog-image" style="background: linear-gradient(135deg, #81ECEC 0%, #00B8A9 100%);">
+                        <i class="bi bi-apple"></i>
+                    </div>
+                    <div class="blog-content">
+                        <span class="blog-category">Nutrition</span>
+                        <h3 class="blog-title">Foods That Support Hormonal Balance</h3>
+                        <p class="blog-excerpt">
+                            Learn which nutrients and foods can help regulate your hormones and
+                            improve your cycle health.
+                        </p>
+                        <div class="blog-meta">
+                            <span><i class="bi bi-calendar3"></i>Jan 18, 2026</span>
+                            <span><i class="bi bi-clock"></i>6 min</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Blog Post 4 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="blog-card">
+                    <div class="blog-image" style="background: linear-gradient(135deg, #FAB1A0 0%, #FF6B9D 100%);">
+                        <i class="bi bi-emoji-smile"></i>
+                    </div>
+                    <div class="blog-content">
+                        <span class="blog-category">Mental Health</span>
+                        <h3 class="blog-title">Managing PMS Mood Swings</h3>
+                        <p class="blog-excerpt">
+                            Practical strategies to cope with emotional changes during your
+                            premenstrual phase and feel more balanced.
+                        </p>
+                        <div class="blog-meta">
+                            <span><i class="bi bi-calendar3"></i>Jan 15, 2026</span>
+                            <span><i class="bi bi-clock"></i>5 min</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Blog Post 5 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="blog-card">
+                    <div class="blog-image" style="background: linear-gradient(135deg, #FD79A8 0%, #E85D9A 100%);">
+                        <i class="bi bi-clipboard-pulse"></i>
+                    </div>
+                    <div class="blog-content">
+                        <span class="blog-category">PCOS</span>
+                        <h3 class="blog-title">Living with PCOS: What You Need to Know</h3>
+                        <p class="blog-excerpt">
+                            A comprehensive guide to understanding PCOS symptoms, diagnosis, and
+                            lifestyle management strategies.
+                        </p>
+                        <div class="blog-meta">
+                            <span><i class="bi bi-calendar3"></i>Jan 12, 2026</span>
+                            <span><i class="bi bi-clock"></i>10 min</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Blog Post 6 -->
+            <div class="col-md-6 col-lg-4">
+                <div class="blog-card">
+                    <div class="blog-image" style="background: linear-gradient(135deg, #55EFC4 0%, #00B8A9 100%);">
+                        <i class="bi bi-activity"></i>
+                    </div>
+                    <div class="blog-content">
+                        <span class="blog-category">Wellness Tips</span>
+                        <h3 class="blog-title">Exercise During Your Period: Yes or No?</h3>
+                        <p class="blog-excerpt">
+                            Debunking myths and sharing the truth about working out during
+                            menstruation and which exercises are best.
+                        </p>
+                        <div class="blog-meta">
+                            <span><i class="bi bi-calendar3"></i>Jan 10, 2026</span>
+                            <span><i class="bi bi-clock"></i>6 min</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Load More -->
+        <div class="text-center mt-5">
+            <button class="btn btn-outline-primary btn-lg rounded-pill px-5">
+                Load More Articles
+                <i class="bi bi-arrow-down ms-2"></i>
+            </button>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,366 @@
+﻿@{
+    ViewBag.Title = "Dashboard";
+    ViewBag.Description = "Perioda admin dashboard — overview of users, analytics, and platform activity.";
+    ViewBag.ActivePage = "Dashboard";
+    Layout = "~/Views/Shared/_LayoutAdmin.cshtml";
+}
+
+<div class="page-header">
+    <div>
+        <div class="breadcrumb-wrap">
+            <a href="~/admin/dashboard">Home</a>
+            <i class="bi bi-chevron-right" style="font-size:0.6rem;"></i>
+            <span>Dashboard</span>
+        </div>
+        <h1 class="page-title">Dashboard Overview</h1>
+        <p class="page-subtitle">Welcome back — here's what's happening with Perioda today.</p>
+    </div>
+    <div style="display:flex;gap:0.625rem;align-items:center;">
+        <a href="~/admin/reports" class="btn-outline-custom">
+            <i class="bi bi-download"></i> Export
+        </a>
+        <a href="~/admin/users" class="btn-primary-custom">
+            <i class="bi bi-plus-lg"></i> Add User
+        </a>
+    </div>
+</div>
+
+<div class="stats-grid">
+
+    <div class="stat-card pink">
+        <div class="stat-card-top">
+            <div class="stat-icon pink"><i class="bi bi-people-fill"></i></div>
+            <span class="stat-change up"><i class="bi bi-arrow-up-short"></i>12.4%</span>
+        </div>
+        <div>
+            <div class="stat-value">52,318</div>
+            <div class="stat-label">Total Users</div>
+        </div>
+    </div>
+
+    <div class="stat-card purple">
+        <div class="stat-card-top">
+            <div class="stat-icon purple"><i class="bi bi-calendar-heart-fill"></i></div>
+            <span class="stat-change up"><i class="bi bi-arrow-up-short"></i>8.1%</span>
+        </div>
+        <div>
+            <div class="stat-value">38,740</div>
+            <div class="stat-label">Active Trackers</div>
+        </div>
+    </div>
+
+    <div class="stat-card teal">
+        <div class="stat-card-top">
+            <div class="stat-icon teal"><i class="bi bi-credit-card-fill"></i></div>
+            <span class="stat-change up"><i class="bi bi-arrow-up-short"></i>5.3%</span>
+        </div>
+        <div>
+            <div class="stat-value">₹4.2L</div>
+            <div class="stat-label">Monthly Revenue</div>
+        </div>
+    </div>
+
+    <div class="stat-card coral">
+        <div class="stat-card-top">
+            <div class="stat-icon coral"><i class="bi bi-chat-dots-fill"></i></div>
+            <span class="stat-change down"><i class="bi bi-arrow-down-short"></i>2.1%</span>
+        </div>
+        <div>
+            <div class="stat-value">1,248</div>
+            <div class="stat-label">Community Posts</div>
+        </div>
+    </div>
+
+</div>
+
+<div class="content-grid">
+
+    <div class="card-panel">
+        <div class="panel-header">
+            <div>
+                <div class="panel-title">User Growth</div>
+                <div class="panel-subtitle">New signups over the last 7 months</div>
+            </div>
+            <a href="~/admin/analytics" class="panel-action">View full report →</a>
+        </div>
+        <div class="panel-body">
+            <div class="chart-area" id="chartArea"></div>
+            <div class="chart-legend">
+                <div class="legend-item">
+                    <div class="legend-dot" style="background:var(--color-primary);"></div>
+                    New Users
+                </div>
+                <div class="legend-item">
+                    <div class="legend-dot" style="background:var(--color-secondary);"></div>
+                    Returning Users
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card-panel">
+        <div class="panel-header">
+            <div>
+                <div class="panel-title">Recent Activity</div>
+                <div class="panel-subtitle">Last 5 platform events</div>
+            </div>
+            <a href="~/admin/audit" class="panel-action">See all →</a>
+        </div>
+        <div class="panel-body">
+            <div class="activity-list">
+
+                <div class="activity-item">
+                    <div class="activity-icon-wrap" style="background:rgba(232,93,154,0.1);color:var(--color-primary);">
+                        <i class="bi bi-person-plus-fill"></i>
+                    </div>
+                    <div class="activity-text">
+                        <div class="activity-msg"><strong>Priya S.</strong> joined as a new user</div>
+                        <div class="activity-time">2 minutes ago</div>
+                    </div>
+                </div>
+
+                <div class="activity-item">
+                    <div class="activity-icon-wrap" style="background:rgba(108,92,231,0.1);color:var(--color-secondary);">
+                        <i class="bi bi-credit-card-fill"></i>
+                    </div>
+                    <div class="activity-text">
+                        <div class="activity-msg"><strong>Meera K.</strong> upgraded to Premium</div>
+                        <div class="activity-time">14 minutes ago</div>
+                    </div>
+                </div>
+
+                <div class="activity-item">
+                    <div class="activity-icon-wrap" style="background:rgba(0,184,169,0.1);color:var(--color-teal);">
+                        <i class="bi bi-journal-check"></i>
+                    </div>
+                    <div class="activity-text">
+                        <div class="activity-msg">New article <strong>"PCOS Guide"</strong> published</div>
+                        <div class="activity-time">1 hour ago</div>
+                    </div>
+                </div>
+
+                <div class="activity-item">
+                    <div class="activity-icon-wrap" style="background:rgba(253,203,110,0.15);color:#E17055;">
+                        <i class="bi bi-flag-fill"></i>
+                    </div>
+                    <div class="activity-text">
+                        <div class="activity-msg">Community post <strong>flagged</strong> for review</div>
+                        <div class="activity-time">2 hours ago</div>
+                    </div>
+                </div>
+
+                <div class="activity-item">
+                    <div class="activity-icon-wrap" style="background:rgba(162,155,254,0.12);color:var(--color-lavender);">
+                        <i class="bi bi-gear-fill"></i>
+                    </div>
+                    <div class="activity-text">
+                        <div class="activity-msg">System settings updated by <strong>Admin</strong></div>
+                        <div class="activity-time">Yesterday, 11:40 PM</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<div class="bottom-grid">
+
+    <div class="card-panel">
+        <div class="panel-header">
+            <div>
+                <div class="panel-title">Recent Users</div>
+                <div class="panel-subtitle">Last 5 registrations</div>
+            </div>
+            <a href="~/admin/users" class="panel-action">View all →</a>
+        </div>
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>User</th>
+                    <th>Plan</th>
+                    <th>Joined</th>
+                    <th>Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <div class="user-row-name">
+                            <div class="user-mini-avatar" style="background:var(--color-primary-gradient);">P</div>
+                            <div>
+                                <div style="font-weight:600;font-size:0.83rem;">Priya Sharma</div>
+                                <div style="font-size:0.72rem;color:var(--color-gray);">priya@email.com</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td style="font-size:0.82rem;">Free</td>
+                    <td style="font-size:0.82rem;color:var(--color-dark-gray);">Mar 3, 2026</td>
+                    <td><span class="status-pill active">Active</span></td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="user-row-name">
+                            <div class="user-mini-avatar" style="background:linear-gradient(135deg,#A29BFE,#6C5CE7);">M</div>
+                            <div>
+                                <div style="font-weight:600;font-size:0.83rem;">Meera Kapoor</div>
+                                <div style="font-size:0.72rem;color:var(--color-gray);">meera@email.com</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td style="font-size:0.82rem;">Premium</td>
+                    <td style="font-size:0.82rem;color:var(--color-dark-gray);">Mar 3, 2026</td>
+                    <td><span class="status-pill active">Active</span></td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="user-row-name">
+                            <div class="user-mini-avatar" style="background:linear-gradient(135deg,#81ECEC,#00B8A9);">A</div>
+                            <div>
+                                <div style="font-weight:600;font-size:0.83rem;">Ananya Rao</div>
+                                <div style="font-size:0.72rem;color:var(--color-gray);">ananya@email.com</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td style="font-size:0.82rem;">Free</td>
+                    <td style="font-size:0.82rem;color:var(--color-dark-gray);">Mar 2, 2026</td>
+                    <td><span class="status-pill pending">Pending</span></td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="user-row-name">
+                            <div class="user-mini-avatar" style="background:linear-gradient(135deg,#FAB1A0,#E17055);">S</div>
+                            <div>
+                                <div style="font-weight:600;font-size:0.83rem;">Sneha Iyer</div>
+                                <div style="font-size:0.72rem;color:var(--color-gray);">sneha@email.com</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td style="font-size:0.82rem;">Premium</td>
+                    <td style="font-size:0.82rem;color:var(--color-dark-gray);">Mar 1, 2026</td>
+                    <td><span class="status-pill active">Active</span></td>
+                </tr>
+                <tr>
+                    <td>
+                        <div class="user-row-name">
+                            <div class="user-mini-avatar" style="background:linear-gradient(135deg,#A29BFE,#E85D9A);">R</div>
+                            <div>
+                                <div style="font-weight:600;font-size:0.83rem;">Riya Menon</div>
+                                <div style="font-size:0.72rem;color:var(--color-gray);">riya@email.com</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td style="font-size:0.82rem;">Free</td>
+                    <td style="font-size:0.82rem;color:var(--color-dark-gray);">Feb 28, 2026</td>
+                    <td><span class="status-pill inactive">Inactive</span></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="card-panel">
+        <div class="panel-header">
+            <div>
+                <div class="panel-title">Quick Actions</div>
+                <div class="panel-subtitle">Common admin tasks</div>
+            </div>
+        </div>
+        <div class="panel-body">
+            <div class="quick-actions-grid">
+
+                <a href="~/admin/users/create" class="quick-action-card">
+                    <div class="quick-action-icon" style="background:rgba(232,93,154,0.1);color:var(--color-primary);">
+                        <i class="bi bi-person-plus-fill"></i>
+                    </div>
+                    <span class="quick-action-label">Add User</span>
+                </a>
+
+                <a href="~/admin/articles/create" class="quick-action-card">
+                    <div class="quick-action-icon" style="background:rgba(108,92,231,0.1);color:var(--color-secondary);">
+                        <i class="bi bi-pencil-square"></i>
+                    </div>
+                    <span class="quick-action-label">New Article</span>
+                </a>
+
+                <a href="~/admin/notifications/send" class="quick-action-card">
+                    <div class="quick-action-icon" style="background:rgba(0,184,169,0.1);color:var(--color-teal);">
+                        <i class="bi bi-megaphone-fill"></i>
+                    </div>
+                    <span class="quick-action-label">Send Notif</span>
+                </a>
+
+                <a href="~/admin/reports/export" class="quick-action-card">
+                    <div class="quick-action-icon" style="background:rgba(250,177,160,0.15);color:#E17055;">
+                        <i class="bi bi-download"></i>
+                    </div>
+                    <span class="quick-action-label">Export Data</span>
+                </a>
+
+                <a href="~/admin/subscriptions" class="quick-action-card">
+                    <div class="quick-action-icon" style="background:rgba(162,155,254,0.12);color:var(--color-lavender);">
+                        <i class="bi bi-credit-card-fill"></i>
+                    </div>
+                    <span class="quick-action-label">Subscriptions</span>
+                </a>
+
+                <a href="~/admin/settings" class="quick-action-card">
+                    <div class="quick-action-icon" style="background:rgba(85,239,196,0.12);color:var(--color-teal);">
+                        <i class="bi bi-gear-fill"></i>
+                    </div>
+                    <span class="quick-action-label">Settings</span>
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section Scripts {
+    <script>
+        const chartData = [
+            { label: 'Sep', new: 60, ret: 40 },
+            { label: 'Oct', new: 75, ret: 55 },
+            { label: 'Nov', new: 55, ret: 45 },
+            { label: 'Dec', new: 90, ret: 65 },
+            { label: 'Jan', new: 80, ret: 58 },
+            { label: 'Feb', new: 95, ret: 70 },
+            { label: 'Mar', new: 100, ret: 75 },
+        ];
+
+        const maxVal = Math.max(...chartData.map(d => d.new + d.ret));
+        const chartArea = document.getElementById('chartArea');
+
+        chartData.forEach((d, i) => {
+            const wrap = document.createElement('div');
+            wrap.className = 'chart-bar-wrap';
+
+            const barGroup = document.createElement('div');
+            barGroup.style.cssText = 'display:flex;gap:3px;align-items:flex-end;width:100%;height:160px;';
+
+            const b1 = document.createElement('div');
+            b1.className = 'chart-bar';
+            b1.style.height = `${(d.new / maxVal) * 100}%`;
+            b1.style.flex = '1';
+            b1.style.animationDelay = `${i * 0.08}s`;
+
+            const b2 = document.createElement('div');
+            b2.className = 'chart-bar secondary';
+            b2.style.height = `${(d.ret / maxVal) * 100}%`;
+            b2.style.flex = '1';
+            b2.style.animationDelay = `${i * 0.08 + 0.04}s`;
+
+            barGroup.appendChild(b1);
+            barGroup.appendChild(b2);
+
+            const label = document.createElement('div');
+            label.className = 'chart-label';
+            label.textContent = d.label;
+
+            wrap.appendChild(barGroup);
+            wrap.appendChild(label);
+            chartArea.appendChild(wrap);
+        });
+    </script>
+}

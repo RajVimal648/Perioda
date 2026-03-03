@@ -1,0 +1,288 @@
+/* ============================================
+   SYMPTOMS PAGE STYLES
+   ============================================ */
+
+/* ============================================
+   MOOD GRID
+   ============================================ */
+.mood-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: 1rem;
+}
+
+.mood-option {
+    background: var(--color-white);
+    border: 2px solid var(--color-light-gray);
+    border-radius: var(--radius-md);
+    padding: 1.25rem 0.75rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    transition: all var(--transition-base);
+}
+
+.mood-option:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-sm);
+}
+
+.mood-option.active {
+    border-color: var(--color-primary);
+    background: linear-gradient(135deg, rgba(232, 93, 154, 0.1) 0%, rgba(232, 93, 154, 0.05) 100%);
+    transform: scale(1.05);
+}
+
+.mood-emoji {
+    font-size: 2.5rem;
+}
+
+.mood-label {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-dark);
+}
+
+/* ============================================
+   PAIN SCALE
+   ============================================ */
+.pain-scale-container {
+    padding: 1rem 0;
+}
+
+.pain-scale-labels {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+}
+
+.pain-label {
+    font-size: 0.8125rem;
+    color: var(--color-dark-gray);
+    font-weight: 500;
+}
+
+.pain-slider {
+    height: 8px;
+    background: linear-gradient(to right,
+            #00B8A9 0%,
+            #55EFC4 25%,
+            #FFD700 50%,
+            #FF6B9D 75%,
+            #E85D9A 100%);
+    border-radius: var(--radius-full);
+}
+
+.pain-slider::-webkit-slider-thumb {
+    width: 24px;
+    height: 24px;
+    background: var(--color-white);
+    border: 3px solid var(--color-primary);
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+}
+
+.pain-slider::-moz-range-thumb {
+    width: 24px;
+    height: 24px;
+    background: var(--color-white);
+    border: 3px solid var(--color-primary);
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: var(--shadow-sm);
+}
+
+.pain-value-display {
+    text-align: center;
+    margin-top: 1rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--color-primary);
+}
+
+/* ============================================
+   SYMPTOM GRID
+   ============================================ */
+.symptom-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1rem;
+}
+
+.symptom-checkbox {
+    cursor: pointer;
+    margin: 0;
+}
+
+.symptom-checkbox input[type="checkbox"] {
+    display: none;
+}
+
+.symptom-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1.25rem 0.75rem;
+    background: var(--color-white);
+    border: 2px solid var(--color-light-gray);
+    border-radius: var(--radius-md);
+    transition: all var(--transition-base);
+}
+
+.symptom-checkbox:hover .symptom-card {
+    border-color: var(--color-primary);
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-sm);
+}
+
+.symptom-checkbox input[type="checkbox"]:checked+.symptom-card {
+    border-color: var(--color-primary);
+    background: linear-gradient(135deg, rgba(232, 93, 154, 0.1) 0%, rgba(232, 93, 154, 0.05) 100%);
+}
+
+.symptom-card i {
+    font-size: 2rem;
+    color: var(--color-primary);
+}
+
+.symptom-card span {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--color-dark);
+    text-align: center;
+}
+
+/* ============================================
+   SUMMARY CARD
+   ============================================ */
+.summary-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--color-light-gray);
+}
+
+.summary-item:last-child {
+    border-bottom: none;
+}
+
+.summary-label {
+    font-weight: 600;
+    color: var(--color-dark);
+    font-size: 0.9375rem;
+}
+
+.summary-value {
+    color: var(--color-dark-gray);
+    font-size: 0.9375rem;
+    text-align: right;
+    max-width: 60%;
+}
+
+/* ============================================
+   RECENT LOGS
+   ============================================ */
+.recent-logs {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.recent-log-item {
+    padding: 1rem;
+    background: var(--color-light);
+    border-radius: var(--radius-md);
+    border-left: 4px solid var(--color-primary);
+}
+
+.log-date {
+    font-weight: 600;
+    color: var(--color-dark);
+    margin-bottom: 0.5rem;
+    font-size: 0.875rem;
+}
+
+.log-details {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 0.5rem;
+    flex-wrap: wrap;
+}
+
+.log-mood,
+.log-pain {
+    font-size: 0.8125rem;
+    color: var(--color-dark-gray);
+}
+
+.log-symptoms {
+    font-size: 0.8125rem;
+    color: var(--color-dark-gray);
+    font-style: italic;
+}
+
+/* ============================================
+   RESPONSIVE DESIGN
+   ============================================ */
+@media (max-width: 991px) {
+    .mood-grid {
+        grid-template-columns: repeat(4, 1fr);
+    }
+
+    .symptom-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 767px) {
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .page-header>div:last-child {
+        width: 100%;
+    }
+
+    .page-header .btn {
+        width: 100%;
+    }
+
+    .mood-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .symptom-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .pain-scale-labels {
+        flex-direction: column;
+        gap: 0.25rem;
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 575px) {
+    .mood-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .symptom-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .mood-emoji {
+        font-size: 2rem;
+    }
+
+    .symptom-card i {
+        font-size: 1.5rem;
+    }
+}

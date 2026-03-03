@@ -1,0 +1,78 @@
+/* Fertility Page Styles */
+.fertility-calendar {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 0.5rem;
+    padding: 1rem;
+    background: #f8f9fa;
+    border-radius: var(--radius-md);
+}
+
+.calendar-day {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: white;
+    border-radius: var(--radius-sm);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+}
+
+.calendar-day:hover {
+    background: var(--color-primary-light);
+    color: white;
+}
+
+.day-header {
+    text-align: center;
+    font-weight: bold;
+    color: var(--color-gray);
+    margin-bottom: 0.5rem;
+}
+
+.is-period {
+    background-color: #fee2e2 !important;
+    color: #dc2626;
+    border: 1px solid #fecaca;
+}
+
+.is-fertile {
+    background-color: #dcfce7 !important;
+    color: #166534;
+    border: 1px solid #bbf7d0;
+}
+
+.is-ovulation {
+    background-color: #e0f2fe !important;
+    color: #0369a1;
+    border: 2px solid #38bdf8;
+    font-weight: bold;
+}
+
+.prediction-card {
+    background: linear-gradient(135deg, rgba(232, 93, 154, 0.05) 0%, rgba(232, 93, 154, 0.1) 100%);
+    border-radius: var(--radius-lg);
+    border: 1px solid rgba(232, 93, 154, 0.2);
+}
+
+.prediction-icon {
+    font-size: 3rem;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0px);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+
+    100% {
+        transform: translateY(0px);
+    }
+}

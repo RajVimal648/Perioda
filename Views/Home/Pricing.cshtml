@@ -1,0 +1,613 @@
+﻿@section Styles{
+    <link href="~/css/pricing.css" rel="stylesheet" />
+}
+
+<!-- Hero Section -->
+<section class="pricing-hero py-5">
+    <div class="container text-center">
+        <span class="badge hero-badge mb-3">Simple, Transparent Pricing</span>
+        <h1 class="pricing-hero-title mb-4">
+            Choose Your <span class="gradient-text">Wellness Plan</span>
+        </h1>
+        <p class="pricing-hero-subtitle mx-auto mb-5">
+            Start free and upgrade when you're ready. No hidden fees, no surprises — just the tools you need to
+            understand your body better.
+        </p>
+
+        <!-- Billing Toggle -->
+        <div class="billing-toggle d-inline-flex align-items-center gap-3 mb-5 p-1 rounded-pill">
+            <span class="billing-label" id="monthlyLabel">Monthly</span>
+            <div class="form-check form-switch mb-0">
+                <input class="form-check-input billing-switch" type="checkbox" id="billingToggle" role="switch">
+                <label class="form-check-label" for="billingToggle"></label>
+            </div>
+            <span class="billing-label" id="annualLabel">
+                Annual
+                <span class="save-badge">Save 30%</span>
+            </span>
+        </div>
+    </div>
+</section>
+
+<!-- Pricing Cards -->
+<section class="pricing-cards-section pb-5">
+    <div class="container">
+        <div class="row g-4 justify-content-center">
+
+            <!-- Free Plan -->
+            <div class="col-lg-4 col-md-6">
+                <div class="pricing-card">
+                    <div class="plan-icon icon-teal mb-3">
+                        <i class="bi bi-flower2"></i>
+                    </div>
+                    <h3 class="plan-name">Free</h3>
+                    <p class="plan-tagline">Perfect for getting started</p>
+                    <div class="plan-price-wrapper">
+                        <div class="plan-price">
+                            <span class="price-currency">$</span>
+                            <span class="price-amount" data-monthly="0" data-annual="0">0</span>
+                            <span class="price-period">/mo</span>
+                        </div>
+                    </div>
+                    <a href="#" class="btn btn-outline-primary rounded-pill w-100 mb-4" data-bs-toggle="modal"
+                       data-bs-target="#signupModal" id="freeGetStarted">
+                        Get Started Free
+                    </a>
+                    <ul class="plan-features">
+                        <li class="feature-item included">
+                            <i class="bi bi-check-circle-fill feature-check"></i>
+                            <span>Basic cycle tracking</span>
+                        </li>
+                        <li class="feature-item included">
+                            <i class="bi bi-check-circle-fill feature-check"></i>
+                            <span>Period predictions (3 months)</span>
+                        </li>
+                        <li class="feature-item included">
+                            <i class="bi bi-check-circle-fill feature-check"></i>
+                            <span>Symptom logging (5 symptoms)</span>
+                        </li>
+                        <li class="feature-item included">
+                            <i class="bi bi-check-circle-fill feature-check"></i>
+                            <span>Mood tracking</span>
+                        </li>
+                        <li class="feature-item included">
+                            <i class="bi bi-check-circle-fill feature-check"></i>
+                            <span>Community access</span>
+                        </li>
+                        <li class="feature-item excluded">
+                            <i class="bi bi-x-circle-fill feature-x"></i>
+                            <span>Advanced analytics</span>
+                        </li>
+                        <li class="feature-item excluded">
+                            <i class="bi bi-x-circle-fill feature-x"></i>
+                            <span>Fertility window tracking</span>
+                        </li>
+                        <li class="feature-item excluded">
+                            <i class="bi bi-x-circle-fill feature-x"></i>
+                            <span>Data export</span>
+                        </li>
+                        <li class="feature-item excluded">
+                            <i class="bi bi-x-circle-fill feature-x"></i>
+                            <span>Priority support</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Plus Plan (Popular) -->
+            <div class="col-lg-4 col-md-6">
+                <div class="pricing-card pricing-card-popular">
+                    <div class="popular-badge">Most Popular</div>
+                    <div class="plan-icon icon-pink mb-3">
+                        <i class="bi bi-stars"></i>
+                    </div>
+                    <h3 class="plan-name">Plus</h3>
+                    <p class="plan-tagline">For deeper wellness insights</p>
+                    <div class="plan-price-wrapper">
+                        <div class="plan-price">
+                            <span class="price-currency">$</span>
+                            <span class="price-amount" data-monthly="7" data-annual="5">7</span>
+                            <span class="price-period">/mo</span>
+                        </div>
+                        <div class="price-annual-note d-none" id="plusAnnualNote">Billed $60/year</div>
+                    </div>
+                    <a href="#" class="btn btn-primary rounded-pill w-100 mb-4" data-bs-toggle="modal"
+                       data-bs-target="#signupModal" id="plusGetStarted">
+                        Start Plus Free Trial
+                        <i class="bi bi-arrow-right ms-2"></i>
+                    </a>
+                    <ul class="plan-features">
+                        <li class="feature-item included">
+                            <i class="bi bi-check-circle-fill feature-check"></i>
+                            <span>Everything in Free</span>
+                        </li>
+                        <li class="feature-item included">
+                            <i class="bi bi-check-circle-fill feature-check"></i>
+                            <span>Unlimited cycle predictions</span>
+                        </li>
+                        <li class="feature-item included">
+                            <i class="bi bi-check-circle-fill feature-check"></i>
+                            <span>Unlimited symptom logging</span>
+                        </li>
+                        <li class="feature-item included">
+                            <i class="bi bi-check-circle-fill feature-check"></i>
+                            <span>Fertility window tracking</span>
+                        </li>
+                        <li class="feature-item included">
+                            <i class="bi bi-check-circle-fill feature-check"></i>
+                            <span>Advanced analytics & charts</span>
+                        </li>
+                        <li class="feature-item included">
+                            <i class="bi bi-check-circle-fill feature-check"></i>
+                            <span>Smart reminders & alerts</span>
+                        </li>
+                        <li class="feature-item included">
+                            <i class="bi bi-check-circle-fill feature-check"></i>
+                            <span>Data export (PDF & CSV)</span>
+                        </li>
+                        <li class="feature-item excluded">
+                            <i class="bi bi-x-circle-fill feature-x"></i>
+                            <span>AI health coach</span>
+                        </li>
+                        <li class="feature-item excluded">
+                            <i class="bi bi-x-circle-fill feature-x"></i>
+                            <span>Doctor report generation</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Premium Plan -->
+            <div class="col-lg-4 col-md-6">
+                <div class="pricing-card">
+                    <div class="plan-icon icon-purple mb-3">
+                        <i class="bi bi-gem"></i>
+                    </div>
+                    <h3 class="plan-name">Premium</h3>
+                    <p class="plan-tagline">Complete health empowerment</p>
+                    <div class="plan-price-wrapper">
+                        <div class="plan-price">
+                            <span class="price-currency">$</span>
+                            <span class="price-amount" data-monthly="14" data-annual="10">14</span>
+                            <span class="price-period">/mo</span>
+                        </div>
+                        <div class="price-annual-note d-none" id="premiumAnnualNote">Billed $120/year</div>
+                    </div>
+                    <a href="#" class="btn btn-outline-primary rounded-pill w-100 mb-4" data-bs-toggle="modal"
+                       data-bs-target="#signupModal" id="premiumGetStarted">
+                        Start Premium Trial
+                    </a>
+                    <ul class="plan-features">
+                        <li class="feature-item included">
+                            <i class="bi bi-check-circle-fill feature-check"></i>
+                            <span>Everything in Plus</span>
+                        </li>
+                        <li class="feature-item included">
+                            <i class="bi bi-check-circle-fill feature-check"></i>
+                            <span>AI-powered health coach</span>
+                        </li>
+                        <li class="feature-item included">
+                            <i class="bi bi-check-circle-fill feature-check"></i>
+                            <span>Doctor-ready health reports</span>
+                        </li>
+                        <li class="feature-item included">
+                            <i class="bi bi-check-circle-fill feature-check"></i>
+                            <span>PCOS & endometriosis insights</span>
+                        </li>
+                        <li class="feature-item included">
+                            <i class="bi bi-check-circle-fill feature-check"></i>
+                            <span>Nutrition & exercise guidance</span>
+                        </li>
+                        <li class="feature-item included">
+                            <i class="bi bi-check-circle-fill feature-check"></i>
+                            <span>Partner sharing mode</span>
+                        </li>
+                        <li class="feature-item included">
+                            <i class="bi bi-check-circle-fill feature-check"></i>
+                            <span>Priority 24/7 support</span>
+                        </li>
+                        <li class="feature-item included">
+                            <i class="bi bi-check-circle-fill feature-check"></i>
+                            <span>Early access to new features</span>
+                        </li>
+                        <li class="feature-item included">
+                            <i class="bi bi-check-circle-fill feature-check"></i>
+                            <span>Wearable device sync</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Trust Badges -->
+        <div class="trust-row text-center mt-5">
+            <div class="row g-3 justify-content-center">
+                <div class="col-auto">
+                    <div class="trust-badge">
+                        <i class="bi bi-shield-lock-fill"></i>
+                        <span>End-to-end encrypted</span>
+                    </div>
+                </div>
+                <div class="col-auto">
+                    <div class="trust-badge">
+                        <i class="bi bi-arrow-counterclockwise"></i>
+                        <span>Cancel anytime</span>
+                    </div>
+                </div>
+                <div class="col-auto">
+                    <div class="trust-badge">
+                        <i class="bi bi-credit-card"></i>
+                        <span>No credit card for free plan</span>
+                    </div>
+                </div>
+                <div class="col-auto">
+                    <div class="trust-badge">
+                        <i class="bi bi-patch-check-fill"></i>
+                        <span>14-day free trial on paid plans</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Feature Comparison Table -->
+<section class="comparison-section py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="section-badge">Full Comparison</span>
+            <h2 class="section-title mt-3">What's Included in Each Plan</h2>
+            <p class="section-subtitle">A detailed look at every feature across all tiers</p>
+        </div>
+
+        <div class="comparison-table-wrapper">
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th class="feature-col">Feature</th>
+                        <th class="text-center">
+                            <div class="table-plan-name">Free</div>
+                        </th>
+                        <th class="text-center popular-col">
+                            <div class="table-plan-name popular-name">Plus</div>
+                            <div class="table-popular-tag">Popular</div>
+                        </th>
+                        <th class="text-center">
+                            <div class="table-plan-name">Premium</div>
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr class="category-row">
+                        <td colspan="4"><i class="bi bi-calendar-heart me-2"></i>Cycle Tracking</td>
+                    </tr>
+                    <tr>
+                        <td>Period tracking</td>
+                        <td class="text-center"><i class="bi bi-check-lg check-icon"></i></td>
+                        <td class="text-center popular-col"><i class="bi bi-check-lg check-icon"></i></td>
+                        <td class="text-center"><i class="bi bi-check-lg check-icon"></i></td>
+                    </tr>
+                    <tr>
+                        <td>Cycle predictions</td>
+                        <td class="text-center"><span class="limit-text">3 months</span></td>
+                        <td class="text-center popular-col"><i class="bi bi-check-lg check-icon"></i></td>
+                        <td class="text-center"><i class="bi bi-check-lg check-icon"></i></td>
+                    </tr>
+                    <tr>
+                        <td>Fertility window</td>
+                        <td class="text-center"><i class="bi bi-x-lg x-icon"></i></td>
+                        <td class="text-center popular-col"><i class="bi bi-check-lg check-icon"></i></td>
+                        <td class="text-center"><i class="bi bi-check-lg check-icon"></i></td>
+                    </tr>
+                    <tr>
+                        <td>Ovulation tracking</td>
+                        <td class="text-center"><i class="bi bi-x-lg x-icon"></i></td>
+                        <td class="text-center popular-col"><i class="bi bi-check-lg check-icon"></i></td>
+                        <td class="text-center"><i class="bi bi-check-lg check-icon"></i></td>
+                    </tr>
+
+                    <tr class="category-row">
+                        <td colspan="4"><i class="bi bi-heart-pulse me-2"></i>Symptom & Mood Logging</td>
+                    </tr>
+                    <tr>
+                        <td>Symptom logging</td>
+                        <td class="text-center"><span class="limit-text">5 types</span></td>
+                        <td class="text-center popular-col"><span class="limit-text">Unlimited</span></td>
+                        <td class="text-center"><span class="limit-text">Unlimited</span></td>
+                    </tr>
+                    <tr>
+                        <td>Mood tracking</td>
+                        <td class="text-center"><i class="bi bi-check-lg check-icon"></i></td>
+                        <td class="text-center popular-col"><i class="bi bi-check-lg check-icon"></i></td>
+                        <td class="text-center"><i class="bi bi-check-lg check-icon"></i></td>
+                    </tr>
+                    <tr>
+                        <td>Pain level logging</td>
+                        <td class="text-center"><i class="bi bi-check-lg check-icon"></i></td>
+                        <td class="text-center popular-col"><i class="bi bi-check-lg check-icon"></i></td>
+                        <td class="text-center"><i class="bi bi-check-lg check-icon"></i></td>
+                    </tr>
+                    <tr>
+                        <td>Custom symptom tags</td>
+                        <td class="text-center"><i class="bi bi-x-lg x-icon"></i></td>
+                        <td class="text-center popular-col"><i class="bi bi-check-lg check-icon"></i></td>
+                        <td class="text-center"><i class="bi bi-check-lg check-icon"></i></td>
+                    </tr>
+
+                    <tr class="category-row">
+                        <td colspan="4"><i class="bi bi-graph-up-arrow me-2"></i>Analytics & Insights</td>
+                    </tr>
+                    <tr>
+                        <td>Basic cycle summary</td>
+                        <td class="text-center"><i class="bi bi-check-lg check-icon"></i></td>
+                        <td class="text-center popular-col"><i class="bi bi-check-lg check-icon"></i></td>
+                        <td class="text-center"><i class="bi bi-check-lg check-icon"></i></td>
+                    </tr>
+                    <tr>
+                        <td>Advanced charts & trends</td>
+                        <td class="text-center"><i class="bi bi-x-lg x-icon"></i></td>
+                        <td class="text-center popular-col"><i class="bi bi-check-lg check-icon"></i></td>
+                        <td class="text-center"><i class="bi bi-check-lg check-icon"></i></td>
+                    </tr>
+                    <tr>
+                        <td>AI health coach</td>
+                        <td class="text-center"><i class="bi bi-x-lg x-icon"></i></td>
+                        <td class="text-center popular-col"><i class="bi bi-x-lg x-icon"></i></td>
+                        <td class="text-center"><i class="bi bi-check-lg check-icon"></i></td>
+                    </tr>
+                    <tr>
+                        <td>Doctor-ready reports</td>
+                        <td class="text-center"><i class="bi bi-x-lg x-icon"></i></td>
+                        <td class="text-center popular-col"><i class="bi bi-x-lg x-icon"></i></td>
+                        <td class="text-center"><i class="bi bi-check-lg check-icon"></i></td>
+                    </tr>
+                    <tr>
+                        <td>PCOS / Endo insights</td>
+                        <td class="text-center"><i class="bi bi-x-lg x-icon"></i></td>
+                        <td class="text-center popular-col"><i class="bi bi-x-lg x-icon"></i></td>
+                        <td class="text-center"><i class="bi bi-check-lg check-icon"></i></td>
+                    </tr>
+
+                    <tr class="category-row">
+                        <td colspan="4"><i class="bi bi-people me-2"></i>Community & Support</td>
+                    </tr>
+                    <tr>
+                        <td>Community access</td>
+                        <td class="text-center"><i class="bi bi-check-lg check-icon"></i></td>
+                        <td class="text-center popular-col"><i class="bi bi-check-lg check-icon"></i></td>
+                        <td class="text-center"><i class="bi bi-check-lg check-icon"></i></td>
+                    </tr>
+                    <tr>
+                        <td>Partner sharing mode</td>
+                        <td class="text-center"><i class="bi bi-x-lg x-icon"></i></td>
+                        <td class="text-center popular-col"><i class="bi bi-x-lg x-icon"></i></td>
+                        <td class="text-center"><i class="bi bi-check-lg check-icon"></i></td>
+                    </tr>
+                    <tr>
+                        <td>Priority support</td>
+                        <td class="text-center"><i class="bi bi-x-lg x-icon"></i></td>
+                        <td class="text-center popular-col"><i class="bi bi-x-lg x-icon"></i></td>
+                        <td class="text-center"><i class="bi bi-check-lg check-icon"></i></td>
+                    </tr>
+                    <tr>
+                        <td>Data export</td>
+                        <td class="text-center"><i class="bi bi-x-lg x-icon"></i></td>
+                        <td class="text-center popular-col"><i class="bi bi-check-lg check-icon"></i></td>
+                        <td class="text-center"><i class="bi bi-check-lg check-icon"></i></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<!-- Testimonials Strip -->
+<section class="pricing-testimonials py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="section-badge">Loved by Thousands</span>
+            <h2 class="section-title mt-3">Real Women, Real Results</h2>
+        </div>
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="testimonial-card">
+                    <div class="testimonial-rating mb-3">
+                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                    </div>
+                    <p class="testimonial-text">
+                        "The Plus plan changed everything. The fertility tracking helped me
+                        plan my pregnancy and the analytics are incredibly detailed."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">A</div>
+                        <div>
+                            <div class="author-name">Anika S.</div>
+                            <div class="author-info">Plus Plan · 14 months</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="testimonial-card">
+                    <div class="testimonial-rating mb-3">
+                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                    </div>
+                    <p class="testimonial-text">
+                        "The AI health coach in Premium is like having a wellness expert in
+                        my pocket. It noticed my PCOS patterns before my doctor did!"
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">R</div>
+                        <div>
+                            <div class="author-name">Riya M.</div>
+                            <div class="author-info">Premium Plan · 8 months</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="testimonial-card">
+                    <div class="testimonial-rating mb-3">
+                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i>
+                        <i class="bi bi-star-fill"></i>
+                    </div>
+                    <p class="testimonial-text">
+                        "Started with Free and upgraded to Plus within a week. Worth every
+                        penny. The doctor report feature is a game-changer."
+                    </p>
+                    <div class="testimonial-author">
+                        <div class="author-avatar">L</div>
+                        <div>
+                            <div class="author-name">Layla K.</div>
+                            <div class="author-info">Plus Plan · 6 months</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ Section -->
+<section class="faq-section py-5">
+    <div class="container">
+        <div class="text-center mb-5">
+            <span class="section-badge">Got Questions?</span>
+            <h2 class="section-title mt-3">Frequently Asked Questions</h2>
+            <p class="section-subtitle">Everything you need to know about Perioda plans</p>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="accordion faq-accordion" id="faqAccordion">
+
+                    <div class="accordion-item faq-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button faq-button" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#faq1">
+                                Can I switch plans at any time?
+                            </button>
+                        </h2>
+                        <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body faq-body">
+                                Yes! You can upgrade, downgrade, or cancel your plan at any time from your account
+                                settings. If you upgrade mid-cycle, you'll be charged a prorated amount. Downgrades
+                                take effect at the end of your current billing period.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item faq-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button faq-button collapsed" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#faq2">
+                                Is there a free trial for paid plans?
+                            </button>
+                        </h2>
+                        <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body faq-body">
+                                Absolutely! Both Plus and Premium plans come with a 14-day free trial. No credit
+                                card required to start. You'll only be charged if you decide to continue after the
+                                trial period ends.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item faq-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button faq-button collapsed" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#faq3">
+                                Is my health data safe and private?
+                            </button>
+                        </h2>
+                        <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body faq-body">
+                                Your privacy is our top priority. All data is end-to-end encrypted and stored
+                                securely. We never sell your personal health data to third parties. You can delete
+                                your account and all associated data at any time.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item faq-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button faq-button collapsed" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#faq4">
+                                What payment methods do you accept?
+                            </button>
+                        </h2>
+                        <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body faq-body">
+                                We accept all major credit and debit cards (Visa, Mastercard, American Express),
+                                PayPal, Apple Pay, and Google Pay. All transactions are secured with SSL encryption.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item faq-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button faq-button collapsed" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#faq5">
+                                What happens to my data if I cancel?
+                            </button>
+                        </h2>
+                        <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body faq-body">
+                                If you cancel a paid plan, you'll be moved to the Free plan and retain access to
+                                your historical data. If you delete your account entirely, all your data is
+                                permanently removed from our servers within 30 days.
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item faq-item">
+                        <h2 class="accordion-header">
+                            <button class="accordion-button faq-button collapsed" type="button"
+                                    data-bs-toggle="collapse" data-bs-target="#faq6">
+                                Do you offer discounts for students or low-income users?
+                            </button>
+                        </h2>
+                        <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                            <div class="accordion-body faq-body">
+                                Yes! We believe wellness should be accessible to everyone. We offer a 50% student
+                                discount with a valid .edu email address, and a community access program for users
+                                who need financial assistance. Contact our support team to learn more.
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA Section -->
+<section class="cta-section py-5">
+    <div class="container">
+        <div class="cta-card">
+            <div class="row align-items-center">
+                <div class="col-lg-8 mb-4 mb-lg-0">
+                    <h2 class="cta-title mb-3">Ready to Start Your Wellness Journey?</h2>
+                    <p class="cta-text mb-0">
+                        Join 50,000+ women who trust Perioda. Start free — upgrade whenever
+                        you're ready.
+                    </p>
+                </div>
+                <div class="col-lg-4 text-lg-end">
+                    <a href="#" class="btn btn-light btn-lg rounded-pill px-5" data-bs-toggle="modal"
+                       data-bs-target="#signupModal">
+                        Get Started Free
+                        <i class="bi bi-arrow-right ms-2"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

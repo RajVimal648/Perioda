@@ -1,0 +1,15 @@
+/* PCOS Page Styles */
+.chart-box {
+    border: 2px dashed #ddd;
+    color: #999;
+}
+
+.list-group-item:first-child {
+    border-top: 0;
+}
+
+.btn-check:checked+.btn-outline-secondary {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: white;
+}
